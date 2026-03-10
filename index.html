@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rosaline</title><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Cormorant+Garamond:wght@300;400&family=IM+Fell+English&display=swap" rel="stylesheet"><style>
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:#1f1b18;
+font-family:'Cormorant Garamond',serif;
+overflow-x:hidden;
+color:#3a332d;
+}
+
+/* subtle floating particles */
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+background-image:radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px);
+background-size:40px 40px;
+animation:drift 60s linear infinite;
+opacity:0.25;
+}
+
+@keyframes drift{
+from{transform:translateY(0)}
+to{transform:translateY(-200px)}
+}
+
+/* INTRO SCREEN */
+
+#intro{
+position:fixed;
+inset:0;
+background:radial-gradient(circle,#2e2824,#141210);
+color:#f3efe6;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+z-index:10;
+padding:20px;
+}
+
+#intro img{
+width:260px;
+border-radius:12px;
+margin-bottom:25px;
+box-shadow:0 0 35px rgba(0,0,0,0.7);
+}
+
+#intro h1{
+font-family:'IM Fell English',serif;
+font-size:46px;
+letter-spacing:2px;
+margin:0;
+}
+
+#intro p{
+opacity:0.8;
+margin-top:10px;
+font-style:italic;
+}
+
+.enter-btn{
+margin-top:30px;
+padding:12px 26px;
+border:none;
+border-radius:20px;
+background:#efe7d9;
+color:#2b2622;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.enter-btn:hover{
+transform:scale(1.05);
+}
+
+/* BOOK */
+
+#book-wrapper{
+perspective:2000px;
+display:none;
+}
+
+#book{
+max-width:1000px;
+margin:70px auto;
+background:#efe7d9;
+border-radius:6px;
+box-shadow:0 0 80px rgba(0,0,0,0.6);
+overflow:hidden;
+transform-origin:left;
+animation:openBook 1.2s ease;
+}
+
+@keyframes openBook{
+from{transform:rotateY(-90deg);opacity:0}
+to{transform:rotateY(0);opacity:1}
+}
+
+.book-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+}
+
+.page{
+padding:40px;
+min-height:520px;
+background-image:linear-gradient(rgba(255,255,255,0.2) 1px, transparent 1px);
+background-size:100% 28px;
+}
+
+.left{
+background:#e6ddcd;
+border-right:2px solid #d4c7b2;
+}
+
+.right{
+background:#f3ebde;
+}
+
+h2{
+font-family:'Playfair Display',serif;
+margin-top:0;
+letter-spacing:1px;
+}
+
+ul{
+line-height:1.8;
+padding-left:20px;
+}
+
+.notice{
+margin-top:20px;
+padding:15px;
+background:#efe7d9;
+border:1px solid #cfc2a8;
+border-radius:6px;
+font-size:14px;
+}
+
+.tags span{
+background:#ddd2bc;
+padding:5px 10px;
+border-radius:14px;
+margin:4px;
+font-size:13px;
+display:inline-block;
+}
+
+/* music button */
+
+.music{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#efe7d9;
+border:1px solid #cfc2a8;
+padding:8px 14px;
+border-radius:20px;
+cursor:pointer;
+font-size:14px;
+box-shadow:0 0 10px rgba(0,0,0,0.4);
+}
+
+.music:hover{
+transform:scale(1.05);
+}
+
+footer{
+text-align:center;
+font-size:12px;
+opacity:0.6;
+margin-top:30px;
+}
+
+@media(max-width:800px){
+
+.book-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style></head><body><!-- INTRO --><div id="intro"><img src="character.png" alt="character"><h1>Rosaline</h1><p>a quiet whimsical corner of fiction, stories and gentle obsessions</p><button class="enter-btn" onclick="openBook()">enter</button>
+
+</div><!-- BOOK --><div id="book-wrapper"><div id="book"><div class="book-grid"><div class="page left"><h2>profile</h2><ul>
+<li>name: rosaline</li>
+<li>age: 20</li>
+<li>interests: videogames, literature, anime and astrology</li>
+</ul><h2>preferences</h2><ul>
+<li>strong preference for female characters</li>
+<li>dni: extreme haters of female characters</li>
+</ul><div class="notice">
+this page may reference media some consider sensitive or problematic. fiction is treated as fiction and separated from real world values.
+</div></div><div class="page right"><h2>literature</h2><ul>
+<li>classic literature admirer</li>
+<li>ursula k. le guin fan</li>
+<li>a wizard of earthsea</li>
+<li>the tombs of atuan</li>
+<li>the left hand of darkness</li>
+</ul><h2>anime</h2><ul>
+<li>fate series</li>
+<li>fullmetal alchemist</li>
+<li>monogatari series</li>
+<li>the fragrant flower blooms with dignity</li>
+<li>jujutsu kaisen</li>
+</ul><h2>videogames</h2><ul>
+<li>alan wake</li>
+<li>remedy entertainment</li>
+<li>sam lake</li>
+<li>hideo kojima</li>
+</ul><div class="tags">
+<span>videogames</span>
+<span>literature</span>
+<span>anime</span>
+<span>astrology</span>
+<span>fiction analysis</span>
+</div><footer>
+written somewhere between dreams and fiction
+</footer></div></div></div></div><!-- MUSIC --><audio id="bgm" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio><audio id="page">
+<source src="page.mp3" type="audio/mpeg">
+</audio><div class="music" onclick="toggleMusic()">music</div><script>
+
+function openBook(){
+
+const intro=document.getElementById('intro')
+const wrapper=document.getElementById('book-wrapper')
+const music=document.getElementById('bgm')
+const page=document.getElementById('page')
+
+intro.style.display='none'
+wrapper.style.display='block'
+
+page.volume=0.4
+page.play()
+
+music.volume=0.35
+music.play()
+
+}
+
+function toggleMusic(){
+
+const music=document.getElementById('bgm')
+
+if(music.paused){music.play()}else{music.pause()}
+
+}
+
+</script></body>
+  </html>
